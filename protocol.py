@@ -88,7 +88,7 @@ def pack_with_meta(filename: str, data: bytes) -> bytes:
     """
     name_bytes = filename.encode('utf-8')
     if len(name_bytes) > 255:
-        name_bytes = name_bytes[:255]
+        name_bytes = name_bytes[:255].decode('utf-8', errors='ignore').encode('utf-8')
     return struct.pack('B', len(name_bytes)) + name_bytes + data
 
 def unpack_with_meta(packed_data: bytes) -> Tuple[Optional[str], bytes]:
